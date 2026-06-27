@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartTag Lanka — RFID Solutions</title>
+<meta name="description" content="Sri Lanka's RFID and thermal printing specialist. On-site across the island, remote consulting worldwide."/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;background:#040E1C;color:#E8EFF8;overflow-x:hidden}
+:root{
+  --b100:#B5D4F4;--b200:#85B7EB;--b300:#5B9FD4;
+  --b400:#378ADD;--b500:#2272C3;--b600:#185FA5;--b800:#0C447C;--b900:#042C53;
+  --t200:#5DCAA5;--t600:#0F6E56;
+  --card:rgba(6,15,30,0.9);--border:rgba(55,138,221,0.15);--borderbright:rgba(55,138,221,0.35)
+}
+.site{max-width:900px;margin:0 auto}
+
+/* NAV */
+nav{display:flex;align-items:center;justify-content:space-between;padding:16px 32px;background:rgba(4,14,28,0.95);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(14px)}
+.nlogo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nicon{width:34px;height:34px;border-radius:10px;background:var(--b500);display:flex;align-items:center;justify-content:center;color:#fff;font-size:17px;box-shadow:0 0 18px rgba(55,138,221,0.45)}
+.nname{font-size:16px;font-weight:600;color:#fff}
+.nsub{font-size:10px;color:var(--b300);letter-spacing:.08em;text-transform:uppercase}
+.nlinks{display:flex;gap:22px}
+.nlinks a{font-size:13px;color:#8BAED4;text-decoration:none;transition:color .2s}
+.nlinks a:hover{color:var(--b300)}
+.ncta{background:linear-gradient(135deg,var(--b500),var(--b400));color:#fff;border:none;padding:8px 20px;border-radius:999px;font-size:13px;cursor:pointer;font-weight:600;box-shadow:0 0 20px rgba(55,138,221,0.3);transition:all .2s;text-decoration:none}
+.ncta:hover{box-shadow:0 0 30px rgba(55,138,221,0.55);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:22px;height:2px;background:#8BAED4;border-radius:2px;transition:all .3s}
+.mobile-menu{display:none;flex-direction:column;gap:0;background:rgba(4,14,28,0.98);border-bottom:1px solid var(--border);padding:8px 0}
+.mobile-menu a{font-size:14px;color:#8BAED4;text-decoration:none;padding:12px 32px;transition:background .2s}
+.mobile-menu a:hover{background:rgba(55,138,221,0.08);color:var(--b300)}
+.mobile-menu.open{display:flex}
+
+/* HERO */
+.hero{position:relative;padding:64px 32px 56px;border-bottom:1px solid var(--border);overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 60% at 75% 50%,rgba(24,95,165,0.2) 0%,transparent 70%),radial-gradient(ellipse 35% 50% at 5% 90%,rgba(55,138,221,0.08) 0%,transparent 60%);pointer-events:none}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(55,138,221,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(55,138,221,0.05) 1px,transparent 1px);background-size:36px 36px;pointer-events:none}
+.hero-inner{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start;position:relative;z-index:1}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:500;background:rgba(55,138,221,0.12);color:var(--b200);border:1px solid var(--borderbright);border-radius:999px;padding:5px 14px;margin-bottom:18px}
+.hero h1{font-size:40px;font-weight:700;line-height:1.08;margin-bottom:14px;color:#fff}
+.hero h1 em{font-style:normal;background:linear-gradient(135deg,#378ADD,#5DCAA5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:15px;color:#8BAED4;line-height:1.7;margin-bottom:26px}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap}
+.btn-p{background:linear-gradient(135deg,var(--b500),var(--b400));color:#fff;border:none;padding:12px 24px;border-radius:999px;font-size:14px;cursor:pointer;font-weight:600;box-shadow:0 4px 22px rgba(55,138,221,0.35);transition:all .2s;text-decoration:none;display:inline-block}
+.btn-p:hover{box-shadow:0 6px 30px rgba(55,138,221,0.55);transform:translateY(-1px)}
+.btn-s{background:transparent;color:var(--b300);border:1px solid var(--borderbright);padding:12px 24px;border-radius:999px;font-size:14px;cursor:pointer;transition:all .2s;text-decoration:none;display:inline-block}
+.btn-s:hover{background:rgba(55,138,221,0.08);color:var(--b200)}
+
+/* ANIM PANEL */
+.anim-grid{display:flex;flex-direction:column;gap:12px}
+.anim-card{background:rgba(4,12,26,0.9);border:1px solid var(--borderbright);border-radius:14px;padding:14px 16px;box-shadow:0 4px 32px rgba(0,0,0,0.5),inset 0 1px 0 rgba(55,138,221,0.08)}
+.anim-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--b300);margin-bottom:8px;display:flex;align-items:center;gap:6px}
+.anim-label .dot{width:6px;height:6px;border-radius:50%;background:var(--b400);box-shadow:0 0 8px var(--b400);animation:pdot 2s infinite;flex-shrink:0}
+@keyframes pdot{0%,100%{opacity:.3}50%{opacity:1}}
+
+/* TUNNEL */
+.tunnel-wrap{position:relative;height:68px;background:rgba(2,8,18,0.9);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.t-belt{position:absolute;bottom:0;left:0;right:0;height:11px;background:repeating-linear-gradient(90deg,rgba(55,138,221,0.12) 0,rgba(55,138,221,0.12) 14px,transparent 14px,transparent 26px)}
+.t-frame{position:absolute;top:0;left:50%;transform:translateX(-50%);width:40px;height:100%;border-left:2.5px solid var(--b400);border-right:2.5px solid var(--b400);box-shadow:-5px 0 16px rgba(55,138,221,0.4),5px 0 16px rgba(55,138,221,0.4)}
+.t-top{position:absolute;top:0;left:50%;transform:translateX(-50%);width:40px;height:6px;background:var(--b400);box-shadow:0 0 14px rgba(55,138,221,0.7)}
+.t-wave{position:absolute;top:28px;left:50%;transform:translateX(-50%);border-radius:50%;border:1.5px solid var(--b400);opacity:0;animation:tw 2.4s ease-out infinite}
+.t-wave:nth-child(2){animation-delay:.6s}
+.t-wave:nth-child(3){animation-delay:1.2s}
+@keyframes tw{0%{width:0;height:0;opacity:.85;top:30px}100%{width:100px;height:44px;opacity:0;top:10px}}
+.t-flash{position:absolute;top:0;left:50%;transform:translateX(-50%);width:40px;height:100%;animation:tfl 2.4s linear infinite}
+@keyframes tfl{0%,44%,56%,100%{background:transparent}50%{background:rgba(55,138,221,0.22)}}
+.t-box{position:absolute;bottom:11px;width:22px;height:18px;border-radius:3px;background:linear-gradient(135deg,#FAC775,#EF9F27);border:1px solid rgba(255,200,80,0.35);box-shadow:0 2px 8px rgba(0,0,0,0.5);animation:tbx 3s linear infinite}
+.t-box:nth-child(2){animation-delay:1.5s}
+@keyframes tbx{0%{left:-28px;opacity:0}4%{opacity:1}46%{opacity:1}50%{left:calc(50% - 11px)}56%{left:calc(50% - 11px)}100%{left:calc(100% + 14px);opacity:.6}}
+.t-ok{position:absolute;top:5px;right:8px;font-size:10px;font-weight:700;color:#5DCAA5;opacity:0;display:flex;align-items:center;gap:3px;animation:tok 3s linear infinite}
+@keyframes tok{0%,50%,68%,100%{opacity:0}52%,66%{opacity:1}}
+
+/* GATE */
+.gate-wrap{position:relative;height:68px;background:rgba(2,8,18,0.9);border-radius:10px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:flex-end;justify-content:center}
+.g-post{width:12px;height:54px;background:linear-gradient(180deg,var(--b400),var(--b800));border-radius:3px 3px 0 0;flex-shrink:0;position:relative;box-shadow:0 0 14px rgba(55,138,221,0.35)}
+.g-post::after{content:'';position:absolute;top:7px;left:50%;transform:translateX(-50%);width:5px;height:5px;border-radius:50%;background:var(--b300);box-shadow:0 0 8px var(--b400);animation:bk 1.4s ease-in-out infinite}
+.g-post.r::after{animation-delay:.7s}
+.g-space{width:66px;position:relative}
+.g-beam{position:absolute;top:50%;left:0;right:0;height:1px;transform:translateY(-50%);animation:gbm 3s ease-in-out infinite}
+@keyframes gbm{0%,32%,68%,100%{background:transparent;box-shadow:none}50%{background:linear-gradient(90deg,transparent,rgba(55,138,221,0.9),transparent);box-shadow:0 0 14px rgba(55,138,221,0.6)}}
+.g-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(55,138,221,0);transform:translate(-50%,-50%);animation:grng 3s ease-out infinite}
+.g-ring:nth-child(2){animation-delay:.4s}
+.g-ring:nth-child(3){animation-delay:.8s}
+@keyframes grng{0%,30%{width:0;height:0;opacity:0}32%{opacity:.9}80%{width:80px;height:56px;opacity:0}100%{width:80px;height:56px;opacity:0}}
+@keyframes bk{0%,100%{opacity:.2}50%{opacity:1;box-shadow:0 0 10px var(--b400)}}
+.g-person{position:absolute;bottom:4px;animation:gpw 4s linear infinite}
+@keyframes gpw{0%{left:-18px;opacity:0}5%{opacity:1}40%{left:calc(50% - 7px)}60%{left:calc(50% - 7px)}100%{left:calc(100% + 18px);opacity:.5}}
+.g-ok{position:absolute;top:5px;right:8px;font-size:10px;font-weight:700;color:#5DCAA5;opacity:0;display:flex;align-items:center;gap:3px;animation:gok 4s linear infinite}
+@keyframes gok{0%,55%,73%,100%{opacity:0}57%,71%{opacity:1}}
+
+/* SELF CHECKOUT */
+.shop-wrap{position:relative;height:68px;background:rgba(2,8,18,0.9);border-radius:10px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:center;justify-content:center}
+.belt2{position:absolute;bottom:8px;left:0;right:0;height:10px;background:repeating-linear-gradient(90deg,rgba(255,255,255,0.04) 0,rgba(255,255,255,0.04) 12px,transparent 12px,transparent 22px)}
+.beep-flash{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:10px;animation:beepfl 3.5s linear infinite;pointer-events:none}
+@keyframes beepfl{0%,46%,56%,100%{background:transparent}50%{background:rgba(93,202,165,0.06)}}
+.beep-ring{position:absolute;top:50%;left:50%;border-radius:50%;border:1px solid rgba(93,202,165,0);transform:translate(-50%,-50%);animation:beepring 3.5s ease-out infinite}
+.beep-ring.r2{animation-delay:.3s}
+@keyframes beepring{0%,46%{width:0;height:0;opacity:0}48%{opacity:.8}60%{width:60px;height:40px;opacity:0}100%{width:60px;height:40px;opacity:0}}
+.shop-item{position:absolute;bottom:8px;width:20px;height:15px;border-radius:3px;animation:shopitem 3.5s linear infinite}
+.shop-item.i1{background:linear-gradient(135deg,#e86d6d,#c94040)}
+.shop-item.i2{background:linear-gradient(135deg,#6db8e8,#3a87c7);animation-delay:1.75s}
+@keyframes shopitem{0%{right:-24px;opacity:0}5%{opacity:1}45%{right:calc(50% + 4px);opacity:1}50%{right:calc(50% + 4px)}55%{right:calc(50% + 4px)}100%{right:calc(100% + 14px);opacity:.5}}
+.shop-counter{width:50px;height:40px;background:rgba(24,95,165,0.2);border:1px solid var(--borderbright);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;position:relative;box-shadow:0 0 18px rgba(55,138,221,0.15)}
+.shop-screen{width:32px;height:18px;background:rgba(55,138,221,0.15);border:1px solid rgba(55,138,221,0.3);border-radius:3px;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:700;color:var(--b300);overflow:hidden;position:relative}
+.price-a{position:absolute;animation:pa 6s linear infinite}
+.price-b{position:absolute;animation:pb 6s linear infinite}
+@keyframes pa{0%,12%{opacity:0;transform:translateY(6px)}15%{opacity:1;transform:translateY(0)}40%{opacity:1;transform:translateY(0)}45%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
+@keyframes pb{0%,52%{opacity:0;transform:translateY(6px)}55%{opacity:1;transform:translateY(0)}80%{opacity:1;transform:translateY(0)}85%{opacity:0;transform:translateY(-6px)}100%{opacity:0}}
+.shop-antenna{width:16px;height:4px;background:var(--b500);border-radius:2px;position:relative}
+.shop-antenna::after{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:0;height:0;border-radius:50%;border:1px solid var(--b400);animation:sant 2s ease-out infinite}
+@keyframes sant{0%{width:0;height:0;opacity:.9}100%{width:34px;height:20px;opacity:0}}
+.shop-ok{position:absolute;top:5px;right:8px;font-size:10px;font-weight:700;color:#5DCAA5;opacity:0;display:flex;align-items:center;gap:3px;animation:shopok 3.5s linear infinite}
+@keyframes shopok{0%,48%,66%,100%{opacity:0}52%,64%{opacity:1}}
+
+/* WAREHOUSE */
+.wh-wrap{position:relative;height:68px;background:rgba(2,8,18,0.9);border-radius:10px;overflow:hidden;border:1px solid var(--border);display:flex;align-items:flex-end;padding:0 14px 7px}
+.wh-shelf{display:flex;flex-direction:column;gap:4px;margin-right:18px}
+.wh-row{display:flex;gap:3px}
+.wh-item{width:13px;height:8px;border-radius:2px;border:1px solid rgba(55,138,221,0.3)}
+.wh-item.s1{animation:ws1 4s ease-in-out infinite}
+.wh-item.s1:nth-child(2){animation-delay:.4s}
+.wh-item.s1:nth-child(3){animation-delay:.8s}
+.wh-item.s2{animation:ws2 4s ease-in-out infinite;animation-delay:.2s}
+.wh-item.s2:nth-child(2){animation-delay:.6s}
+.wh-item.s2:nth-child(3){animation-delay:1s}
+@keyframes ws1{0%,20%{background:rgba(55,138,221,0.12)}30%,60%{background:rgba(55,138,221,0.35);border-color:var(--b400);box-shadow:0 0 6px rgba(55,138,221,0.4)}70%,100%{background:rgba(55,138,221,0.12)}}
+@keyframes ws2{0%,25%{background:rgba(93,202,165,0.08)}35%,65%{background:rgba(93,202,165,0.3);border-color:#5DCAA5;box-shadow:0 0 6px rgba(93,202,165,0.35)}75%,100%{background:rgba(93,202,165,0.08)}}
+.wh-laser{position:absolute;right:28px;top:50%;height:1.5px;transform:translateY(-50%);background:linear-gradient(90deg,transparent,rgba(255,60,60,0.7));animation:wlaser 3s ease-in-out infinite;border-radius:1px}
+@keyframes wlaser{0%,20%{width:0;opacity:0}30%{width:55px;opacity:1}60%{width:55px;opacity:1}70%{width:0;opacity:0}100%{width:0;opacity:0}}
+.wh-gun{width:14px;height:26px;background:rgba(24,95,165,0.4);border:1px solid var(--borderbright);border-radius:4px 4px 2px 2px;position:absolute;right:12px;top:50%;transform:translateY(-50%)}
+.wh-count{position:absolute;top:5px;right:8px;font-size:10px;font-weight:700;color:var(--b200);opacity:0;animation:wcount 4s linear infinite}
+@keyframes wcount{0%,28%{opacity:0}32%{opacity:1}60%{opacity:1}64%{opacity:0}100%{opacity:0}}
+
+/* ASSET TRACKING */
+.asset-wrap{position:relative;height:68px;background:rgba(2,8,18,0.9);border-radius:10px;overflow:hidden;border:1px solid var(--border)}
+.asset-map{position:absolute;inset:0;background-image:linear-gradient(rgba(55,138,221,0.04) 1px,transparent 1px),linear-gradient(90deg,rgba(55,138,221,0.04) 1px,transparent 1px);background-size:18px 18px}
+.asset-label{position:absolute;top:5px;left:8px;font-size:9px;font-weight:700;letter-spacing:.06em;color:var(--b300);text-transform:uppercase}
+.adot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--b400);box-shadow:0 0 10px var(--b400)}
+.adot::after{content:'';position:absolute;inset:-4px;border-radius:50%;border:1.5px solid rgba(55,138,221,0.4);animation:aping 2s ease-out infinite}
+.adot.d1{top:20px;animation:am1 6s ease-in-out infinite}
+.adot.d2{background:#5DCAA5;box-shadow:0 0 10px #5DCAA5;top:38px;animation:am2 6s ease-in-out infinite 1s}
+.adot.d2::after{border-color:rgba(93,202,165,0.4)}
+.adot.d3{background:#FAC775;box-shadow:0 0 8px #FAC775;top:28px;animation:am3 6s ease-in-out infinite 2.5s}
+.adot.d3::after{border-color:rgba(250,199,117,0.3)}
+@keyframes am1{0%{left:10%}33%{left:40%}66%{left:68%}100%{left:10%}}
+@keyframes am2{0%{left:60%}33%{left:28%}66%{left:78%}100%{left:60%}}
+@keyframes am3{0%{left:78%}33%{left:52%}66%{left:18%}100%{left:78%}}
+@keyframes aping{0%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(2.8)}}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.kpi{padding:22px 20px;border-right:1px solid var(--border);background:rgba(6,14,28,0.7)}
+.kpi:last-child{border-right:none}
+.kpi-n{font-size:26px;font-weight:700;background:linear-gradient(135deg,var(--b300),var(--b200));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1}
+.kpi-l{font-size:11px;color:#5A7A9A;margin-top:5px}
+
+/* SECTIONS */
+.sec{padding:60px 32px;border-top:1px solid var(--border)}
+.sec-bg{background:rgba(4,10,20,0.6)}
+.eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--b400);font-weight:700;margin-bottom:10px}
+.sec-h{font-size:26px;font-weight:700;color:#fff;margin-bottom:10px}
+.sec-p{font-size:14px;color:#8BAED4;line-height:1.7;max-width:500px;margin-bottom:32px}
+
+/* REACH */
+.reach-split{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--borderbright);border-radius:16px;overflow:hidden}
+.reach-l{background:linear-gradient(135deg,rgba(12,68,124,0.8),rgba(4,44,83,0.9));padding:28px}
+.reach-r{background:rgba(6,16,32,0.8);padding:28px;border-left:1px solid var(--border)}
+.reach-l h3,.reach-r h3{font-size:15px;font-weight:700;color:#fff;margin-bottom:8px}
+.reach-l p{font-size:13px;color:var(--b100);line-height:1.6;margin-bottom:16px}
+.reach-r p{font-size:13px;color:#8BAED4;line-height:1.6;margin-bottom:16px}
+.reach-tags{display:flex;flex-wrap:wrap;gap:6px}
+.rtag-d{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(55,138,221,0.15);color:var(--b200);border:1px solid rgba(55,138,221,0.25)}
+.rtag-l{font-size:11px;padding:4px 10px;border-radius:999px;background:rgba(93,202,165,0.1);color:#5DCAA5;border:1px solid rgba(93,202,165,0.25)}
+
+/* SERVICES */
+.sgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1px;border:1px solid var(--border);border-radius:16px;overflow:hidden}
+.scard{background:rgba(5,13,26,0.9);padding:24px;transition:background .2s;border-bottom:1px solid var(--border)}
+.scard:hover{background:rgba(24,95,165,0.12)}
+.scard-icon{width:38px;height:38px;border-radius:10px;background:rgba(55,138,221,0.1);color:var(--b300);display:flex;align-items:center;justify-content:center;font-size:19px;margin-bottom:14px;border:1px solid var(--borderbright)}
+.scard h3{font-size:14px;font-weight:600;color:#D4E6F8;margin-bottom:6px}
+.scard p{font-size:12px;color:#5A7A9A;line-height:1.6}
+.sglobal{font-size:11px;font-weight:500;color:#5DCAA5;background:rgba(93,202,165,0.08);border-radius:999px;padding:3px 9px;display:inline-flex;align-items:center;gap:4px;margin-top:10px;border:1px solid rgba(93,202,165,0.2)}
+
+/* INDUSTRIES */
+.ind-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.icard{border:1px solid var(--border);border-radius:12px;padding:20px 14px;text-align:center;background:rgba(5,13,26,0.9);transition:all .2s}
+.icard:hover{border-color:var(--b400);background:rgba(24,95,165,0.12);box-shadow:0 0 22px rgba(55,138,221,0.12)}
+.icard i{font-size:24px;color:var(--b400);display:block;margin-bottom:8px}
+.icard span{font-size:12px;font-weight:600;color:#C2D8EE}
+
+/* ABOUT */
+.about-split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-left{background:linear-gradient(135deg,rgba(24,95,165,0.65),rgba(12,68,124,0.8));border:1px solid var(--borderbright);border-radius:16px;padding:28px}
+.about-avatar{width:48px;height:48px;border-radius:50%;background:rgba(55,138,221,0.2);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:#fff;margin-bottom:14px;border:1px solid rgba(55,138,221,0.4);box-shadow:0 0 18px rgba(55,138,221,0.2)}
+.about-left h3{font-size:16px;font-weight:700;color:#fff;margin-bottom:4px}
+.about-right{display:flex;flex-direction:column;gap:10px}
+.why-item{display:flex;gap:10px;align-items:flex-start;background:rgba(5,13,26,0.9);border:1px solid var(--border);border-radius:11px;padding:14px;transition:border-color .2s}
+.why-item:hover{border-color:var(--borderbright)}
+.why-dot{width:26px;height:26px;border-radius:50%;background:rgba(55,138,221,0.1);color:var(--b300);font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid var(--borderbright)}
+.why-item h4{font-size:13px;font-weight:600;color:#D4E6F8;margin-bottom:2px}
+.why-item p{font-size:11px;color:#5A7A9A;line-height:1.55}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;background:rgba(4,12,24,0.95);border:1px solid var(--borderbright);border-radius:16px;padding:28px;box-shadow:0 8px 48px rgba(0,0,0,0.5)}
+.cinfo h3{font-size:17px;font-weight:700;color:#fff;margin-bottom:8px}
+.cinfo p{font-size:13px;color:#8BAED4;line-height:1.7;margin-bottom:18px}
+.cdet{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--border);font-size:12px;color:#C2D8EE}
+.cdet i{font-size:15px;color:var(--b400);flex-shrink:0}
+.cform{display:flex;flex-direction:column;gap:8px}
+.cform input,.cform textarea,.cform select{width:100%;padding:9px 12px;font-size:13px;border:1px solid var(--border);border-radius:9px;font-family:inherit;background:rgba(2,8,18,0.8);color:#D4E6F8}
+.cform input::placeholder,.cform textarea::placeholder{color:#3A5A78}
+.cform input:focus,.cform textarea:focus,.cform select:focus{outline:none;border-color:var(--b400);box-shadow:0 0 12px rgba(55,138,221,0.15)}
+.cform select option{background:#040E1C;color:#D4E6F8}
+.cform textarea{height:76px;resize:vertical}
+.csend{background:linear-gradient(135deg,var(--b500),var(--b400));color:#fff;border:none;padding:11px;border-radius:999px;font-size:14px;cursor:pointer;font-weight:700;width:100%;box-shadow:0 4px 20px rgba(55,138,221,0.35);transition:all .2s}
+.csend:hover{box-shadow:0 6px 28px rgba(55,138,221,0.55);transform:translateY(-1px)}
+
+/* FOOTER */
+footer{background:rgba(2,6,14,1);border-top:1px solid var(--border);padding:24px 32px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.flogo{font-size:14px;font-weight:700;color:#fff}
+.fsub{font-size:10px;color:#2A4A68;margin-top:2px}
+.flinks{display:flex;gap:16px}
+.flinks a{font-size:12px;color:#2A4A68;text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--b300)}
+.fcopy{font-size:11px;color:#1A3050}
+
+/* RESPONSIVE */
+@media(max-width:680px){
+  .hero-inner,.reach-split,.about-split,.contact-wrap{grid-template-columns:1fr}
+  .hero h1{font-size:28px}
+  .kpi-row{grid-template-columns:1fr 1fr}
+  .nlinks,.ncta-desktop{display:none}
+  .hamburger{display:flex}
+  nav,section,.hero,.sec{padding-left:16px;padding-right:16px}
+  footer{padding:16px;flex-direction:column;align-items:flex-start}
+  .kpi{padding:18px 12px}
+  .sec{padding:40px 16px}
+  .hero{padding:48px 16px 44px}
+}
+</style>
+</head>
+<body>
+
+<div class="site">
+
+<!-- NAV -->
+<nav>
+  <a class="nlogo" href="#">
+    <div class="nicon"><i class="ti ti-scan"></i></div>
+    <div><div class="nname">SmartTag Lanka</div><div class="nsub">RFID · Global</div></div>
+  </a>
+  <div class="nlinks">
+    <a href="#solutions">Solutions</a>
+    <a href="#services">Services</a>
+    <a href="#industries">Industries</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <a href="#contact" class="ncta ncta-desktop">Get a quote</a>
+  <div class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#solutions" onclick="closeMenu()">Solutions</a>
+  <a href="#services" onclick="closeMenu()">Services</a>
+  <a href="#industries" onclick="closeMenu()">Industries</a>
+  <a href="#about" onclick="closeMenu()">About</a>
+  <a href="#contact" onclick="closeMenu()">Contact</a>
+  <a href="#contact" onclick="closeMenu()" style="color:var(--b300);font-weight:600">Get a quote →</a>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-tag"><i class="ti ti-map-pin"></i> Sri Lanka · Worldwide support</div>
+      <h1>Track smarter.<br><em>Move faster.</em></h1>
+      <p class="hero-sub">Sri Lanka's RFID and thermal printing specialist — on-site across the island, remote consulting worldwide.</p>
+      <div class="hbtns">
+        <a href="#services" class="btn-p">Explore services</a>
+        <a href="#contact" class="btn-s">Talk to an expert</a>
+      </div>
+    </div>
+    <div class="anim-grid">
+
+      <!-- RFID TUNNEL -->
+      <div class="anim-card">
+        <div class="anim-label"><span class="dot"></span>RFID conveyor tunnel</div>
+        <div class="tunnel-wrap">
+          <div class="t-belt"></div><div class="t-flash"></div>
+          <div class="t-wave"></div><div class="t-wave"></div><div class="t-wave"></div>
+          <div class="t-frame"></div><div class="t-top"></div>
+          <div class="t-box"></div><div class="t-box" style="animation-delay:1.5s"></div>
+          <div class="t-ok"><i class="ti ti-check"></i> Tag read</div>
+        </div>
+      </div>
+
+      <!-- RFID GATE -->
+      <div class="anim-card">
+        <div class="anim-label"><span class="dot" style="animation-delay:.5s"></span>RFID pedestrian gate</div>
+        <div class="gate-wrap">
+          <div class="g-ring"></div><div class="g-ring"></div><div class="g-ring"></div>
+          <div class="g-beam"></div>
+          <div class="g-post"></div>
+          <div class="g-space">
+            <div class="g-person">
+              <svg width="14" height="28" viewBox="0 0 14 28" fill="none">
+                <circle cx="7" cy="4" r="3" fill="#85B7EB"/>
+                <rect x="4" y="8.5" width="6" height="10" rx="2" fill="#378ADD"/>
+                <rect x="2.5" y="18.5" width="3.5" height="8" rx="1.5" fill="#2272C3"/>
+                <rect x="8" y="18.5" width="3.5" height="8" rx="1.5" fill="#2272C3"/>
+              </svg>
+            </div>
+          </div>
+          <div class="g-post r"></div>
+          <div class="g-ok"><i class="ti ti-check"></i> Authorised</div>
+        </div>
+      </div>
+
+      <!-- SELF CHECKOUT -->
+      <div class="anim-card">
+        <div class="anim-label"><span class="dot" style="animation-delay:1s"></span>Self-checkout billing</div>
+        <div class="shop-wrap">
+          <div class="belt2"></div>
+          <div class="beep-flash"></div>
+          <div class="beep-ring"></div><div class="beep-ring r2"></div>
+          <div class="shop-item i1"></div>
+          <div class="shop-item i2"></div>
+          <div class="shop-counter">
+            <div class="shop-screen">
+              <span class="price-a">Rs 450</span>
+              <span class="price-b">Rs 290</span>
+            </div>
+            <div class="shop-antenna"></div>
+          </div>
+          <div class="shop-ok"><i class="ti ti-check"></i> Billed</div>
+        </div>
+      </div>
+
+      <!-- WAREHOUSE -->
+      <div class="anim-card">
+        <div class="anim-label"><span class="dot" style="animation-delay:1.5s"></span>Warehouse inventory scan</div>
+        <div class="wh-wrap">
+          <div class="wh-shelf">
+            <div class="wh-row">
+              <div class="wh-item s1"></div><div class="wh-item s1"></div><div class="wh-item s1"></div>
+              <div class="wh-item s2"></div><div class="wh-item s2"></div>
+            </div>
+            <div class="wh-row">
+              <div class="wh-item s2"></div><div class="wh-item s1"></div><div class="wh-item s2"></div>
+              <div class="wh-item s1"></div><div class="wh-item s1"></div>
+            </div>
+            <div class="wh-row">
+              <div class="wh-item s1"></div><div class="wh-item s2"></div><div class="wh-item s1"></div>
+              <div class="wh-item s2"></div><div class="wh-item s1"></div>
+            </div>
+          </div>
+          <div class="wh-laser"></div>
+          <div class="wh-gun"></div>
+          <div class="wh-count">342 items ✓</div>
+        </div>
+      </div>
+
+      <!-- ASSET TRACKING -->
+      <div class="anim-card">
+        <div class="anim-label"><span class="dot" style="animation-delay:2s"></span>Real-time asset tracking</div>
+        <div class="asset-wrap">
+          <div class="asset-map"></div>
+          <div class="asset-label">Live floor map</div>
+          <div class="adot d1"></div>
+          <div class="adot d2"></div>
+          <div class="adot d3"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- KPI -->
+<div class="kpi-row">
+  <div class="kpi"><div class="kpi-n">12+</div><div class="kpi-l">Years of expertise</div></div>
+  <div class="kpi"><div class="kpi-n">100%</div><div class="kpi-l">Sri Lanka focused</div></div>
+  <div class="kpi"><div class="kpi-n">Global</div><div class="kpi-l">Remote support</div></div>
+  <div class="kpi"><div class="kpi-n">3+</div><div class="kpi-l">Industries served</div></div>
+</div>
+
+<!-- SOLUTIONS -->
+<div class="sec" id="solutions">
+  <div class="eyebrow">Our reach</div>
+  <div class="sec-h">Sri Lanka first. World ready.</div>
+  <div class="sec-p">Full on-site delivery locally — remote consulting and configuration for international clients anywhere.</div>
+  <div class="reach-split">
+    <div class="reach-l">
+      <div style="font-size:24px;color:var(--b200);margin-bottom:12px"><i class="ti ti-map-pin"></i></div>
+      <h3>Sri Lanka — on-site</h3>
+      <p>Installation, hardware setup, staff training, and ongoing maintenance delivered in person across all districts.</p>
+      <div class="reach-tags">
+        <span class="rtag-d">Colombo</span><span class="rtag-d">Gampaha</span>
+        <span class="rtag-d">Kandy</span><span class="rtag-d">All districts</span>
+      </div>
+    </div>
+    <div class="reach-r">
+      <div style="font-size:24px;color:var(--b400);margin-bottom:12px"><i class="ti ti-world"></i></div>
+      <h3>Worldwide — remote</h3>
+      <p>System architecture, BarTender config, ERP integration, and training — delivered remotely to any country.</p>
+      <div class="reach-tags">
+        <span class="rtag-l">Consulting</span><span class="rtag-l">System design</span>
+        <span class="rtag-l">Remote config</span><span class="rtag-l">Online training</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<div class="sec sec-bg" id="services">
+  <div class="eyebrow">What we do</div>
+  <div class="sec-h">Our services</div>
+  <div class="sec-p">End-to-end RFID expertise from concept to live operation — on-site or remote.</div>
+  <div class="sgrid">
+    <div class="scard">
+      <div class="scard-icon"><i class="ti ti-wifi"></i></div>
+      <h3>RFID system design</h3>
+      <p>Custom architecture for your facility, product type, and read-rate needs.</p>
+      <span class="sglobal"><i class="ti ti-world"></i> Worldwide</span>
+    </div>
+    <div class="scard">
+      <div class="scard-icon"><i class="ti ti-printer"></i></div>
+      <h3>Thermal printing</h3>
+      <p>Label solutions using leading thermal hardware and BarTender software.</p>
+      <span class="sglobal"><i class="ti ti-world"></i> Remote setup</span>
+    </div>
+    <div class="scard">
+      <div class="scard-icon"><i class="ti ti-tag"></i></div>
+      <h3>RFID tagging &amp; encoding</h3>
+      <p>High-volume encoding and labeling for garments, pallets, and retail.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon"><i class="ti ti-settings"></i></div>
+      <h3>System integration</h3>
+      <p>Connect RFID to your ERP, WMS, or inventory platforms seamlessly.</p>
+      <span class="sglobal"><i class="ti ti-world"></i> Worldwide</span>
+    </div>
+    <div class="scard">
+      <div class="scard-icon"><i class="ti ti-tool"></i></div>
+      <h3>Maintenance &amp; support</h3>
+      <p>Ongoing technical support, printer servicing, and system monitoring.</p>
+    </div>
+    <div class="scard">
+      <div class="scard-icon"><i class="ti ti-school"></i></div>
+      <h3>Training</h3>
+      <p>Hands-on or virtual sessions on RFID hardware, software, and best practices.</p>
+      <span class="sglobal"><i class="ti ti-world"></i> Online available</span>
+    </div>
+  </div>
+</div>
+
+<!-- INDUSTRIES -->
+<div class="sec" id="industries">
+  <div class="eyebrow">Who we serve</div>
+  <div class="sec-h">Industries we work with</div>
+  <div class="sec-p">Deep experience in Sri Lanka's core sectors — and internationally in apparel supply chains.</div>
+  <div class="ind-grid">
+    <div class="icard"><i class="ti ti-shirt"></i><span>Apparel &amp; Garments</span></div>
+    <div class="icard"><i class="ti ti-truck"></i><span>Logistics &amp; Warehousing</span></div>
+    <div class="icard"><i class="ti ti-building-store"></i><span>Retail &amp; Supermarkets</span></div>
+    <div class="icard"><i class="ti ti-package"></i><span>Supply Chain</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div class="sec sec-bg" id="about">
+  <div class="eyebrow">Why SmartTag Lanka</div>
+  <div class="sec-h">Built on real experience</div>
+  <div class="about-split">
+    <div class="about-left">
+      <div class="about-avatar">RK</div>
+      <h3>Rasika Warna Kumara</h3>
+      <p style="font-size:11px;color:var(--b200);margin-bottom:12px">RFID Technologist · Founder</p>
+      <p style="font-size:13px;color:var(--b100);line-height:1.7">12+ years in RFID and thermal printing across Avery Dennison Lanka and r-pac Printcare Lanka — deep technical knowledge proven in high-volume production.</p>
+    </div>
+    <div class="about-right">
+      <div class="why-item"><div class="why-dot">1</div><div><h4>Decade of hands-on RFID</h4><p>Real production experience — encoding, deployment, and troubleshooting at scale.</p></div></div>
+      <div class="why-item"><div class="why-dot">2</div><div><h4>Sri Lanka specialists</h4><p>Deep knowledge of local industry, supply chains, and Lankan business needs.</p></div></div>
+      <div class="why-item"><div class="why-dot">3</div><div><h4>Global remote capability</h4><p>International clients get the same expertise — fast delivery, any timezone.</p></div></div>
+      <div class="why-item"><div class="why-dot">4</div><div><h4>One partner, full project</h4><p>From consultation to go-live — no handoffs, full accountability.</p></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<div class="sec" id="contact">
+  <div class="eyebrow">Get in touch</div>
+  <div class="sec-h">Let's talk about your project</div>
+  <div class="contact-wrap">
+    <div class="cinfo">
+      <h3>Reach out</h3>
+      <p>In Sri Lanka or anywhere in the world — tell us your RFID challenge and we'll respond within 24 hours.</p>
+      <div class="cdet"><i class="ti ti-mail"></i><span>mayadunna09@gmail.com</span></div>
+      <div class="cdet"><i class="ti ti-phone"></i><span>+94 77 873 7649</span></div>
+      <div class="cdet"><i class="ti ti-map-pin"></i><span>Kadawatha, Sri Lanka</span></div>
+      <div class="cdet"><i class="ti ti-world"></i><span>Remote support — worldwide</span></div>
+    </div>
+    <form class="cform" onsubmit="handleSubmit(event)">
+      <input type="text" placeholder="Your name" required/>
+      <input type="email" placeholder="Email address" required/>
+      <input type="text" placeholder="Country"/>
+      <select>
+        <option value="">Industry</option>
+        <option>Apparel &amp; Garments</option>
+        <option>Logistics &amp; Warehousing</option>
+        <option>Retail &amp; Supermarkets</option>
+        <option>Supply Chain</option>
+        <option>Other</option>
+      </select>
+      <select>
+        <option value="">Type of support</option>
+        <option>On-site (Sri Lanka)</option>
+        <option>Remote consulting</option>
+        <option>System design</option>
+        <option>Training</option>
+        <option>Not sure yet</option>
+      </select>
+      <textarea placeholder="Tell us about your project..."></textarea>
+      <button type="submit" class="csend">Send message ↗</button>
+      <div id="form-msg" style="font-size:12px;color:#5DCAA5;text-align:center;display:none">✓ Message sent! We'll be in touch within 24 hours.</div>
+    </form>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="flogo">SmartTag Lanka</div>
+    <div class="fsub">Sri Lanka HQ · Worldwide remote support</div>
+  </div>
+  <div class="flinks">
+    <a href="#solutions">Solutions</a>
+    <a href="#services">Services</a>
+    <a href="#industries">Industries</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="fcopy">© 2026 SmartTag Lanka</div>
+</footer>
+
+</div><!-- .site -->
+
+<script>
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+function handleSubmit(e){
+  e.preventDefault();
+  var msg=document.getElementById('form-msg');
+  msg.style.display='block';
+  e.target.querySelectorAll('input,textarea,select,button[type=submit]').forEach(function(el){el.disabled=true});
+}
+</script>
+</body>
+</html>
